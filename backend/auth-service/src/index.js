@@ -10,7 +10,8 @@ app.use(cors());
 app.use(express.json());
 
 const PORT = process.env.PORT || 3001;
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('JWT_SECRET no está definido (ver .env.example)');
 
 app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'auth-service' }));
 
